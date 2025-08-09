@@ -1,0 +1,8 @@
+// Models/IDescribeable.cs
+namespace PRELIM_LAB3_BSIT_31A1_John_Doe.Models
+{
+    public interface IDescribeable
+    {
+        string GetDescription();
+    }
+}

@@ -1,0 +1,53 @@
+// Controllers/HomeController.cs
+using System.Collections.Generic;
+using Microsoft.AspNetCore.Mvc;
+using PRELIM_LAB3_BSIT_31A1_John_Doe.Models;
+
+namespace PRELIM_LAB3_BSIT_31A1_John_Doe.Controllers
+{
+    public class HomeController : Controller
+    {
+        public IActionResult Index()
+        {
+            // Create a list containing both regular and VIP customers
+            var customerList = new List<Customer>
+            {
+                new Customer
+                {
+                    FirstName = "Alice",
+                    MiddleName = "B",
+                    LastName = "Carson",
+                    BirthDay = new DateTime(1995, 5, 15),
+                    CustomerId = 1001
+                },
+                new VipCustomer
+                {
+                    FirstName = "Bob",
+                    MiddleName = "C",
+                    LastName = "Dylan",
+                    BirthDay = new DateTime(1987, 8, 22),
+                    CustomerId = 2001
+                },
+                new Customer
+                {
+                    FirstName = "Charlie",
+                    MiddleName = "D",
+                    LastName = "Evans",
+                    BirthDay = new DateTime(1990, 3, 10),
+                    CustomerId = 1002
+                },
+                new VipCustomer
+                {
+                    FirstName = "Diana",
+                    MiddleName = "E",
+                    LastName = "Fitzgerald",
+                    BirthDay = new DateTime(1985, 11, 5),
+                    CustomerId = 2002
+                }
+            };
+
+            ViewBag.CustomerList = customerList;
+            return View();
+        }
+    }
+}
